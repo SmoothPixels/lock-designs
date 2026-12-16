@@ -22,13 +22,15 @@ Only one lock screen plugin can be active at a time, so disable any other lock p
 omarchy-shell lock explore
 ```
 
-Bind that command to a key in your Hyprland bindings, or add a **Style > Lock Designs** row to the Omarchy menu with the bundled, opt-in script (run it again after an update if the snippet changes):
+Bind that command to a key in your Hyprland bindings, or add an **Appearance > Lock Designs** row to the Omarchy menu with the bundled, opt-in script (run it again after an update if the snippet changes):
 
 ```sh
 ~/.config/omarchy/plugins/io.github.smoothpixels.lock-designs/tools/install-menu-entries.sh
 ```
 
-Nothing outside `~/.config/omarchy/lock-designs/` is written. No sudo.
+The menu parents a row from its dotted id. Omarchy 4.5 renamed Style to Appearance and kept `style` as an alias, so the row is `appearance.lockscreen` on 4.5 and later (including 4.6) and shows under Appearance. On a release whose menu id is still `style` (Omarchy 4.0), the same script writes `style.lockscreen` and the row shows under Style. Running it again replaces the previous row, including a `style.lockscreen` line left by an earlier version of this plugin.
+
+The plugin writes nothing outside `~/.config/omarchy/lock-designs/`. The menu script writes only `~/.config/omarchy/extensions/omarchy-menu.jsonc`. No sudo.
 
 ## The picker
 

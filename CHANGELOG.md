@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The opt-in menu row shows under Appearance on Omarchy 4.5 and later
+  (including 4.6). That menu's id is `appearance` and `style` is only an
+  alias, so the old `style.lockscreen` key has no parent and the row never
+  appeared. The installer still writes `style.lockscreen` when the installed
+  menu's top-level id is `style`. Re-running it replaces the previous row,
+  including one left by an earlier version, and `--remove` drops either key.
+
 ## 2.1.0 (2026-09-23)
 
 The marketplace security review of 2.0.0 found that the optional login
